@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Standard Project</title>
+    <link rel="stylesheet" href="site.css">
+</head>
+<body>
+    <div class="star-field" aria-hidden="true">
+        <div class="orbit orbit--one">
+            <span class="star star--1"></span>
+            <span class="star star--2"></span>
+            <span class="star star--3"></span>
+            <span class="star star--4"></span>
+        </div>
+        <div class="orbit orbit--two">
+            <span class="star star--5"></span>
+            <span class="star star--6"></span>
+            <span class="star star--7"></span>
+            <span class="star star--8"></span>
+            <span class="star star--9"></span>
+            <span class="star star--10"></span>
+        </div>
+        <div class="orbit orbit--three">
+            <span class="star star--11"></span>
+            <span class="star star--12"></span>
+            <span class="star star--13"></span>
+            <span class="star star--14"></span>
+        </div>
+    </div>
+
+    <header class="site-header">
+        <div class="brand-group">
+            <button class="menu-toggle" type="button" aria-label="Open menu" aria-controls="site-menu" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <a class="brand" href="#home">Standard Project</a>
+        </div>
+    </header>
+
+    <nav class="menu-drawer" id="site-menu" aria-label="Main navigation" aria-hidden="true" inert>
+        <a href="#home">
+            <svg class="menu-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"></path>
+            </svg>
+            <span>Home</span>
+        </a>
+        <a href="#about">
+            <svg class="menu-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <circle cx="12" cy="12" r="9"></circle>
+                <path d="M12 11v5m0-8h.01"></path>
+            </svg>
+            <span>About</span>
+        </a>
+        <a href="#discover">
+            <svg class="menu-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <circle cx="10.8" cy="10.8" r="7.3"></circle>
+                <path d="m16.2 16.2 4.3 4.3M10.8 7.5l1.2 2.2 2.4.4-1.8 1.7.4 2.4-2.2-1.1-2.2 1.1.4-2.4-1.8-1.7 2.4-.4z"></path>
+            </svg>
+            <span>Discover</span>
+        </a>
+        <a href="#contact">
+            <svg class="menu-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+                <path d="m4 7 8 6 8-6"></path>
+            </svg>
+            <span>Contact</span>
+        </a>
+        <a href="#form">
+            <svg class="menu-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path>
+                <path d="M14 3v6h6M8 13h8m-8 4h8"></path>
+            </svg>
+            <span>Form</span>
+        </a>
+    </nav>
+
+    <main class="horizontal-scroll" aria-label="Site pages">
+        <section class="page-panel" id="home" aria-labelledby="home-title">
+            <div class="panel-content">
+                <p class="eyebrow">Welcome to</p>
+                <h1 id="home-title">Standard Project</h1>
+                <p class="intro">A little space to explore beneath the stars.</p>
+                <a class="next-link" href="#about">Start exploring <span aria-hidden="true">→</span></a>
+            </div>
+        </section>
+
+        <section class="page-panel" id="about" aria-labelledby="about-title">
+            <div class="panel-content">
+                <p class="eyebrow">A little about us</p>
+                <h2 id="about-title">About</h2>
+                <p class="intro">A calm, starry space made for exploring one page at a time.</p>
+            </div>
+        </section>
+
+        <section class="page-panel" id="discover" aria-labelledby="discover-title">
+            <div class="panel-content">
+                <p class="eyebrow">Take a look around</p>
+                <h2 id="discover-title">Discover</h2>
+                <div class="section-grid">
+                    <article class="content-card">
+                        <h3>Follow the stars</h3>
+                        <p>Watch the night sky turn as you move through the pages.</p>
+                    </article>
+                    <article class="content-card">
+                        <h3>Explore at your pace</h3>
+                        <p>Use the top navigation or swipe horizontally to keep going.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="page-panel" id="contact" aria-labelledby="contact-title">
+            <div class="panel-content">
+                <p class="eyebrow">Get in touch</p>
+                <h2 id="contact-title">Contact</h2>
+                <p class="intro">Have a question or an idea? Send us a message using the form.</p>
+                <a class="next-link" href="#form">Open the contact form <span aria-hidden="true">→</span></a>
+            </div>
+        </section>
+
+        <section class="page-panel" id="form" aria-labelledby="form-title">
+            <div class="panel-content">
+                <p class="eyebrow">We'd love to hear from you</p>
+                <h2 id="form-title">Send a message</h2>
+                <form class="contact-form" action="#form" method="get">
+                    <label for="name">Name</label>
+                    <input id="name" name="name" type="text" autocomplete="name" required>
+
+                    <label for="email">Email</label>
+                    <input id="email" name="email" type="email" autocomplete="email" required>
+
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" rows="3" required></textarea>
+
+                    <button type="submit">Send message</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <span>© 2026 Standard Project</span>
+        <nav class="social-links" aria-label="Social media">
+            <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                <svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"></rect>
+                    <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"></circle>
+                    <circle cx="17.5" cy="6.5" r="1.2"></circle>
+                </svg>
+                <span>Instagram</span>
+            </a>
+            <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                <svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="M13.5 21v-8h2.7l.4-3h-3.1V8.1c0-.9.3-1.6 1.6-1.6h1.7V3.8c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3V10H7.3v3h2.8v8h3.4z"></path>
+                </svg>
+                <span>Facebook</span>
+            </a>
+            <a href="https://x.com/" target="_blank" rel="noopener noreferrer" aria-label="X">
+                <svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3L12 14.8 5.7 22H2.5l7.3-8.4L1.7 2h6.4l4.4 6.6L18.9 2zm-1.1 18h1.7L7.2 3.9H5.4L17.8 20z"></path>
+                </svg>
+                <span>X</span>
+            </a>
+            <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                <svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="M5.2 8.5a1.8 1.8 0 1 0 0-3.6 1.8 1.8 0 0 0 0 3.6zM3.7 10h3v10h-3zM9 10h2.9v1.4h.1c.4-.8 1.4-1.7 2.9-1.7 3.1 0 3.7 2 3.7 4.6V20h-3v-5.1c0-1.2 0-2.7-1.7-2.7s-2 1.3-2 2.6V20H9z"></path>
+                </svg>
+                <span>LinkedIn</span>
+            </a>
+            <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+                <svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="M23 7.1a3 3 0 0 0-2.1-2.1C19 4.5 12 4.5 12 4.5s-7 0-8.9.5A3 3 0 0 0 1 7.1 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.9A3 3 0 0 0 3.1 19c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.9 31 31 0 0 0-.5-4.9zM9.8 15.3V8.7l5.8 3.3z"></path>
+                </svg>
+                <span>YouTube</span>
+            </a>
+            <a href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+                <svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="M19.6 7.3a5.8 5.8 0 0 1-3.5-1.2v8.1a6.1 6.1 0 1 1-5.3-6.1v3.2a2.9 2.9 0 1 0 2.1 2.8V2h3.2c.2 1.9 1.5 3.5 3.5 3.9z"></path>
+                </svg>
+                <span>TikTok</span>
+            </a>
+        </nav>
+        <a href="#home">Back to home <span aria-hidden="true">↑</span></a>
+    </footer>
+    <script src="site.js" defer></script>
+</body>
+</html>

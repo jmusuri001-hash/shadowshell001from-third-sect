@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101b2c">
+    <title>Stone Ltd Hardware | Sales & Billing</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="app.js" defer></script>
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar">
+            <a class="brand" href="#" data-view-link="dashboard" aria-label="Stone Ltd Hardware home">
+                <span class="brand-mark" aria-hidden="true">S</span>
+                <span><strong>STONE LTD</strong><small>HARDWARE</small></span>
+            </a>
+            <p class="side-label">WORKSPACE</p>
+            <nav class="side-nav" aria-label="Main navigation">
+                <button class="nav-link is-active" data-view-link="dashboard" type="button"><span aria-hidden="true">▦</span> Overview</button>
+                <button class="nav-link" data-view-link="sales" type="button"><span aria-hidden="true">＋</span> New sale</button>
+                <button class="nav-link" data-view-link="products" type="button"><span aria-hidden="true">▤</span> Products & stock</button>
+                <button class="nav-link" data-view-link="invoices" type="button"><span aria-hidden="true">▧</span> Invoices</button>
+            </nav>
+            <div class="sidebar-bottom">
+                <div class="connection-state"><span class="status-dot"></span><span id="connection-label">Not connected</span></div>
+                <button class="nav-link settings-link" id="settings-button" type="button"><span aria-hidden="true">⚙</span> Cloud settings</button>
+                <button class="nav-link settings-link" id="signout-button" type="button" hidden><span aria-hidden="true">↪</span> Sign out</button>
+            </div>
+        </aside>
+
+        <main class="main-area">
+            <header class="topbar">
+                <div>
+                    <p class="eyebrow">STONE LTD HARDWARE</p>
+                    <h1 id="page-title">Overview</h1>
+                </div>
+                <div class="topbar-actions">
+                    <span class="today-label" id="today-label"></span>
+                    <button class="button button-primary" type="button" data-view-link="sales">＋ <span>New sale</span></button>
+                </div>
+            </header>
+
+            <div class="notice" id="app-notice" role="status" aria-live="polite" hidden></div>
+
+            <section class="view is-visible" id="view-dashboard" aria-labelledby="page-title">
+                <div class="welcome-row">
+                    <div>
+                        <h2>Good business starts here.</h2>
+                        <p>Track today's sales, keep stock in check, and create clear customer invoices.</p>
+                    </div>
+                    <span class="tax-chip">Tax rate <strong>30%</strong></span>
+                </div>
+                <div class="stats-grid">
+                    <article class="stat-card">
+                        <span class="stat-icon sales-icon" aria-hidden="true">↗</span>
+                        <p>Sales today</p>
+                        <strong id="stat-today">KES 0.00</strong>
+                        <small id="stat-today-count">0 invoices</small>
+                    </article>
+                    <article class="stat-card">
+                        <span class="stat-icon stock-icon" aria-hidden="true">▤</span>
+                        <p>Products in stock</p>
+                        <strong id="stat-products">0</strong>
+                        <small id="stat-units">0 total units</small>
+                    </article>
+                    <article class="stat-card">
+                        <span class="stat-icon low-icon" aria-hidden="true">!</span>
+                        <p>Low stock items</p>
+                        <strong id="stat-low">0</strong>
+                        <small>At or below reorder level</small>
+                    </article>
+                </div>
+                <div class="content-grid">
+                    <section class="panel">
+                        <div class="panel-heading">
+                            <div><p class="eyebrow">LATEST ACTIVITY</p><h2>Recent invoices</h2></div>
+                            <button class="text-button" type="button" data-view-link="invoices">View all →</button>
+                        </div>
+                        <div class="table-wrap">
+                            <table>
+                                <thead><tr><th>Invoice</th><th>Customer</th><th>Date</th><th class="align-right">Total</th></tr></thead>
+                                <tbody id="recent-sales-body"><tr><td class="empty-state" colspan="4">Connect your store to load invoices.</td></tr></tbody>
+                            </table>
+                        </div>
+                    </section>
+                    <section class="panel">
+                        <div class="panel-heading">
+                            <div><p class="eyebrow">REPLENISHMENT</p><h2>Low stock</h2></div>
+                            <button class="text-button" type="button" data-view-link="products">Manage stock →</button>
+                        </div>
+                        <div class="low-stock-list" id="low-stock-list"><p class="empty-state">Connect your store to see stock alerts.</p></div>
+                    </section>
+                </div>
+            </section>
+
+            <section class="view" id="view-sales" aria-labelledby="sale-heading" hidden>
+                <div class="view-intro"><div><p class="eyebrow">POINT OF SALE</p><h2 id="sale-heading">Create a sale</h2><p>Add products to the cart, then save an invoice for your customer.</p></div></div>
+                <div class="pos-layout">
+                    <section class="panel product-picker">
+                        <div class="panel-heading">
+                            <div><p class="eyebrow">PRODUCT CATALOG</p><h2>Choose products</h2></div>
+                            <label class="search-box"><span aria-hidden="true">⌕</span><input id="product-search" type="search" placeholder="Search products" aria-label="Search products"></label>
+                        </div>
+                        <div class="product-grid" id="sale-product-list"><p class="empty-state">Sign in and add products to start selling.</p></div>
+                    </section>
+                    <section class="panel cart-panel">
+                        <div class="panel-heading"><div><p class="eyebrow">CURRENT TRANSACTION</p><h2>Sale cart</h2></div><button class="text-button" id="clear-cart" type="button">Clear</button></div>
+                        <label class="field-label" for="customer-name">Customer name <span>(optional)</span></label>
+                        <input class="text-input" id="customer-name" type="text" maxlength="120" placeholder="Walk-in customer">
+                        <div class="cart-lines" id="cart-lines"><p class="empty-state">Your cart is empty.</p></div>
+                        <div class="totals">
+                            <div><span>Subtotal</span><strong id="cart-subtotal">KES 0.00</strong></div>
+                            <div><span>Tax (30%)</span><strong id="cart-tax">KES 0.00</strong></div>
+                            <div class="grand-total"><span>Total due</span><strong id="cart-total">KES 0.00</strong></div>
+                        </div>
+                        <button class="button button-primary button-wide" id="complete-sale" type="button" disabled>Complete sale</button>
+                        <p class="helper-text">Payment is recorded as paid in the invoice. Card and mobile-money processing are not connected.</p>
+                    </section>
+                </div>
+            </section>
+
+            <section class="view" id="view-products" aria-labelledby="products-heading" hidden>
+                <div class="view-intro intro-with-action">
+                    <div><p class="eyebrow">INVENTORY</p><h2 id="products-heading">Products & stock</h2><p>Maintain your hardware catalog and available quantities.</p></div>
+                    <button class="button button-primary" id="add-product-button" type="button">＋ Add product</button>
+                </div>
+                <section class="panel">
+                    <div class="panel-heading">
+                        <div><p class="eyebrow">YOUR CATALOG</p><h2>All products</h2></div>
+                        <label class="search-box"><span aria-hidden="true">⌕</span><input id="inventory-search" type="search" placeholder="Search inventory" aria-label="Search inventory"></label>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead><tr><th>Product</th><th>SKU</th><th>Unit price</th><th>In stock</th><th>Reorder at</th><th>Status</th><th>Adjust stock</th></tr></thead>
+                            <tbody id="inventory-body"><tr><td class="empty-state" colspan="7">Sign in to load your inventory.</td></tr></tbody>
+                        </table>
+                    </div>
+                </section>
+            </section>
+
+            <section class="view" id="view-invoices" aria-labelledby="invoices-heading" hidden>
+                <div class="view-intro"><p class="eyebrow">SALES RECORDS</p><h2 id="invoices-heading">Invoices</h2><p>Review completed sales and print customer receipts.</p></div>
+                <section class="panel">
+                    <div class="table-wrap">
+                        <table>
+                            <thead><tr><th>Invoice</th><th>Customer</th><th>Date</th><th>Items</th><th class="align-right">Total</th><th></th></tr></thead>
+                            <tbody id="invoices-body"><tr><td class="empty-state" colspan="6">Sign in to load invoices.</td></tr></tbody>
+                        </table>
+                    </div>
+                </section>
+            </section>
+        </main>
+    </div>
+
+    <dialog class="modal" id="config-dialog">
+        <form class="modal-card" id="config-form" method="dialog">
+            <button class="modal-close" type="button" data-close-dialog="config-dialog" aria-label="Close settings">×</button>
+            <p class="eyebrow">CONNECT YOUR STORE</p>
+            <h2>Cloud settings</h2>
+            <p>Enter your Supabase project details to connect products and invoices. The anon key is public; database access must be protected by the included row-level security policies.</p>
+            <label for="supabase-url">Project URL</label>
+            <input id="supabase-url" name="url" type="url" placeholder="https://your-project.supabase.co" required>
+            <label for="supabase-key">Public anon key</label>
+            <input id="supabase-key" name="key" type="password" autocomplete="off" required>
+            <p class="modal-error" id="config-error" role="alert" hidden></p>
+            <div class="modal-actions"><button class="button button-secondary" type="button" data-close-dialog="config-dialog">Cancel</button><button class="button button-primary" type="submit">Connect</button></div>
+            <p class="helper-text">Run <code>supabase-schema.sql</code> in your Supabase SQL editor before signing in.</p>
+        </form>
+    </dialog>
+
+    <dialog class="modal" id="auth-dialog">
+        <form class="modal-card" id="auth-form" method="dialog">
+            <button class="modal-close" type="button" data-close-dialog="auth-dialog" aria-label="Close sign in">×</button>
+            <p class="eyebrow">SECURE WORKSPACE</p>
+            <h2 id="auth-heading">Sign in</h2>
+            <p>Access your Stone Ltd Hardware products and sales.</p>
+            <label for="auth-email">Email</label>
+            <input id="auth-email" name="email" type="email" autocomplete="username" required>
+            <label for="auth-password">Password</label>
+            <input id="auth-password" name="password" type="password" autocomplete="current-password" minlength="8" required>
+            <p class="modal-error" id="auth-error" role="alert" hidden></p>
+            <button class="button button-primary button-wide" id="auth-submit" type="submit">Sign in</button>
+            <button class="text-button auth-switch" id="auth-switch" type="button">Create a store account</button>
+            <p class="helper-text">New accounts may need email confirmation, depending on your Supabase auth settings.</p>
+        </form>
+    </dialog>
+
+    <dialog class="modal" id="product-dialog">
+        <form class="modal-card" id="product-form" method="dialog">
+            <button class="modal-close" type="button" data-close-dialog="product-dialog" aria-label="Close product form">×</button>
+            <p class="eyebrow">INVENTORY</p>
+            <h2>Add a product</h2>
+            <label for="product-name">Product name</label>
+            <input id="product-name" name="name" maxlength="140" required placeholder="e.g. Portland cement 50kg">
+            <label for="product-sku">SKU <span>(optional)</span></label>
+            <input id="product-sku" name="sku" maxlength="60" placeholder="e.g. CEM-050">
+            <div class="form-pair">
+                <div><label for="product-price">Unit price (KES)</label><input id="product-price" name="price" type="number" min="0.01" step="0.01" required></div>
+                <div><label for="product-stock">Opening stock</label><input id="product-stock" name="stock" type="number" min="0" step="1" required></div>
+            </div>
+            <label for="product-reorder">Reorder alert at</label>
+            <input id="product-reorder" name="reorder" type="number" min="0" step="1" value="5" required>
+            <p class="modal-error" id="product-error" role="alert" hidden></p>
+            <div class="modal-actions"><button class="button button-secondary" type="button" data-close-dialog="product-dialog">Cancel</button><button class="button button-primary" type="submit">Save product</button></div>
+        </form>
+    </dialog>
+
+    <dialog class="modal" id="receipt-dialog">
+        <article class="modal-card receipt-card">
+            <button class="modal-close no-print" type="button" data-close-dialog="receipt-dialog" aria-label="Close invoice">×</button>
+            <div id="receipt-content"></div>
+            <div class="modal-actions no-print"><button class="button button-secondary" type="button" data-close-dialog="receipt-dialog">Close</button><button class="button button-primary" id="print-receipt" type="button">Print invoice</button></div>
+        </article>
+    </dialog>
+</body>
+</html>
